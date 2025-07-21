@@ -6,7 +6,6 @@ import { render } from "./core/render.js";
 import { useState } from "./core/state.js";
 
 let moveDelay = 200;
-// const MAX_ROWS = 15;
 export const rout = new Router();
 let socket = null;
 let localPlayer = {};
@@ -159,7 +158,7 @@ function handleMove(e) {
 function createConnection() {
   if (socket !== null) return;
   //this should be updated if needed when needed depending on which machine we're working with
-  socket = new WebSocket("ws://localhost:3001");
+  socket = new WebSocket("ws://10.1.18.19:3001");
 }
 const ManageMap = new useState([]);
 
@@ -386,8 +385,3 @@ function submitName(e) {
   if (!name) return;
   socket.send(JSON.stringify({ type: "name", name }));
 }
-
- 
-
-  
- 

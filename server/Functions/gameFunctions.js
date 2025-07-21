@@ -53,10 +53,7 @@ function HandleExplosion(map, x, y, owner, players, bombs, removePlayer, getAliv
           const type = POWER_UP_TYPES[powerupindex];
 
           powerUps.push({ x: nx, y: ny, type });
-          // console.log("type------", type);
-
-          // console.log("power", powerUps);
-
+         
           map[ny][nx] = 7 + powerupindex;
 
           broadcast(
@@ -86,14 +83,7 @@ function HandleExplosion(map, x, y, owner, players, bombs, removePlayer, getAliv
   for (const [conn, player] of players.entries()) {
     if (explosionTiles.some((t) => t.x === player.x && t.y === player.y)) {
       player.lives--;
-
-      // conn.sendUTF(
-      //   JSON.stringify({
-      //     type: "update-lives",
-      //     name: player.name,
-      //     lives: player.lives,
-      //   })
-      // );
+ 
       let aliveplayers = getAlivePlayers()
       if (player.lives <= 0) {
         player.dead = true;
@@ -108,9 +98,7 @@ function HandleExplosion(map, x, y, owner, players, bombs, removePlayer, getAliv
       console.log("aliveplayers", aliveplayers);
 
       if (aliveplayers === 1) {
-        // const alivePlayers = [...players.values()].filter((p) => {  conn, !p.dead });
-        // if (alivePlayers.length <= 1) {
-        // const winner = alivePlayers[0]?.name || null;
+     
         for (const [conn, player] of players.entries()) {
           // console.log("hello", player.name);
 
@@ -125,7 +113,7 @@ function HandleExplosion(map, x, y, owner, players, bombs, removePlayer, getAliv
             conn.sendUTF(
               JSON.stringify({
                 // restart: "restart",
-                losermessage: "fuck of loser " + player.name,
+                losermessage: "you lost " + player.name,
               })
             );
           }
@@ -219,11 +207,7 @@ function applyPowerUp(player, power, POWER_UP_DURATION, players) {
         firepower: player.firepower,
         speed: player.speed === 200 ? 1 : 2,
       },
-      // newStats: {
-      //   firepower: player.firepower,
-      //   maxBombs: player.maxBombs,
-      //   speed: player.speed,
-      // },
+  
     },
     players
   );
