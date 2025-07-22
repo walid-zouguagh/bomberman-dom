@@ -210,48 +210,22 @@ ws.on("request", (req) => {
           },
           players
         );
+      } else if (newPosicell === 1 || newPosicell === 2) {
+        console.log("newPosicell", newPosicell);
+        console.log("newPosicell", player);
+        map[player.y][player.x] = player.id
+        broadcast(
+          {
+            type: "player-move",
+            newMap: map,
+          },
+          players
+        );
       }
-      // const powerUpIndex = powerUps.findIndex(
-      //   (p) => p.x === player.x && p.y === player.y
-      // );
-      // if (powerUpIndex !== -1) {
-      //   // const powerUp = powerUps.splice(powerUpIndex, 1)[0];
-      //   // if (powerUp.type === "firepower") {
-      //   //   applyPowerUp(
-      //   //     player,
-      //   //     "firepower",
-      //   //     MAX_FIREPOWER,
-      //   //     POWER_UP_DURATION,
-      //   //     players
-      //   //   );
-      //   // } else if (powerUp.type === "bomb") {
-      //   //   applyPowerUp(
-      //   //     player,
-      //   //     "maxBombs",
-      //   //     MAX_BOMBS,
-      //   //     POWER_UP_DURATION,
-      //   //     players
-      //   //   );
-      //   // } else if (powerUp.type === "speed") {
-      //   //   applyPowerUp(player, "speed", null, POWER_UP_DURATION, players);
-      //   // }
-      //   // broadcast(
-      //   //   {
-      //   //     type: "power-up-collected",
-      //   //     name: player.name,
-      //   //     x: player.x,
-      //   //     y: player.y,
-      //   //     powerUp: powerUp.type,
-      //   //     newStats: {
-      //   //       firepower: player.firepower,
-      //   //       maxBombs: player.maxBombs,
-      //   //       speed: player.speed,
-      //   //     },
-      //   //   },
-      //   //   players
-      //   // );
-      // }
     }
+
+
+
     if (data.type === "drop-bomb") {
       const player = players.get(connection);
       if (!player || player.lives <= 0) return;
@@ -346,9 +320,6 @@ ws.on("request", (req) => {
 });
 
 function removePlayer() {
-  console.log("l3abali 3ad 3ayshin", aliveplayers);
-  console.log("l3abali 3ad 3ayshin", aliveplayers - 1);
-  // let newval = aliveplayers - 1
   return (aliveplayers -= 1);
 }
 

@@ -90,7 +90,7 @@ export function homePage() {
     input
   );
 
- 
+
   if (localPlayer.name) currentdata = container;
   else currentdata = form;
 
@@ -103,7 +103,7 @@ export function homePage() {
     "p",
     { class: "playersCounter" },
     "the current number of player(s) is; " +
-      (playersCounternbr ? playersCounternbr : 0)
+    (playersCounternbr ? playersCounternbr : 0)
   );
   let pinfo;
   if (playersCounternbr) {
@@ -158,7 +158,7 @@ function handleMove(e) {
 function createConnection() {
   if (socket !== null) return;
   //this should be updated if needed when needed depending on which machine we're working with
-  socket = new WebSocket("ws://10.1.18.19:3001");
+  socket = new WebSocket("ws://0.0.0.0:3001");
 }
 const ManageMap = new useState([]);
 
@@ -343,15 +343,15 @@ export function gamehandler() {
       tabIndex: 0,
       ...(gamestarted
         ? {
-            onkeydown: (e) => {
-              if (e.key !== "F5") e.preventDefault();
+          onkeydown: (e) => {
+            if (e.key !== "F5") e.preventDefault();
 
-              if (e.key === " " && socket?.readyState === WebSocket.OPEN) {
-                socket.send(JSON.stringify({ type: "drop-bomb" }));
-              }
-              throttledMove(e);
-            },
-          }
+            if (e.key === " " && socket?.readyState === WebSocket.OPEN) {
+              socket.send(JSON.stringify({ type: "drop-bomb" }));
+            }
+            throttledMove(e);
+          },
+        }
         : {}),
     },
     timerContainer,
@@ -361,16 +361,18 @@ export function gamehandler() {
   return gamee;
 }
 
-function gameLoop() {
-  if (game && allPlayers) game.drawMap();
-  requestAnimationFrame(gameLoop);
+let latstStamp = null
+
+function gameLoop(current) {
+  if (!latstStamp) latstStamp = current
+  if (current - latstStamp >= 16.7) {
+    latstStamp = current;
+    requestAnimationFrame(gameLoop);
+  }
+  // console.log(current);
+
+  // if (game) game.drawMap();
 }
-
-let randem = Math.random();
-
-let test = { test: "test", ...{ ...(randem > 0.5 ? { test2: "test2" } : {}) } };
-
-console.log("test", test);
 
 gameLoop();
 
